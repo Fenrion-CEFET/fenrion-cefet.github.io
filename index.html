@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipe FENRION</title>
+<meta name="description" content="FENRION: equipe de drones autônomos da UFCI-MG, campus Nepomuceno. Autonomous drone team from UFCI-MG Nepomuceno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante e técnica, como a equipe se apresentaria a uma banca e a um patrocinador.
+   IDEA: um briefing de missão; a página se comporta como a planta da arena de voo.
+   PICTURE: vista de cima do quadricóptero S500 sobre a grade 14 x 8 m com as três missões marcadas.
+   COLOUR and TYPE: azul-céu intenso dominante, branco, laranja de sinalização aeronáutica; Saira Condensed + Saira.
+   LAYOUT: faixa de topo com idioma, hero azul em largura total, seções em faixas, rodapé escuro. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0d1526,#e8eefc);--mut:light-dark(#4a5672,#a3b0cc);
+--sky:light-dark(#1f5fe0,#16357a);--sky2:light-dark(#174bb5,#0f2658);--zone:light-dark(#eef3ff,#121c33);
+--line:light-dark(#d5def2,#26314d);--acc:#ff5a1f;--card:light-dark(#ffffff,#101a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Saira,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html[lang=en] [data-pt],html[lang=pt-BR] [data-en]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:"Saira Condensed",Saira,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.2vw,46px);margin-bottom:14px}
+h3{font-size:22px}
+p{max-width:68ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);margin:0 0 28px}
+
+/* barra de navegação */
+header{position:sticky;top:0;z-index:5;background:var(--sky2);color:#fff}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Saira Condensed",sans-serif;letter-spacing:.02em}
+.brand svg{width:34px;height:34px}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.14)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:8px;overflow:hidden}
+.lang button{font:600 14px Saira,sans-serif;color:#fff;background:transparent;border:0;min-width:48px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--sky2)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--sky);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,8vw,96px);letter-spacing:.01em}
+.hero h1 small{display:block;font-size:clamp(20px,2.4vw,28px);font-family:Saira,sans-serif;font-weight:500;opacity:.9;margin-top:10px;letter-spacing:0}
+.hero p{font-size:17px;opacity:.95}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;text-decoration:none;font-weight:600}
+.btn.p{background:var(--acc);color:#fff}.btn.s{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.count{display:flex;gap:10px;align-items:baseline;margin-top:26px;font-size:15px;opacity:.95}
+.count b{font:700 34px "Saira Condensed",sans-serif;color:#fff;white-space:nowrap}
+.fig{position:relative;aspect-ratio:14/9.4;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.rotor{transform-box:fill-box;transform-origin:center;animation:spin .35s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rotor{animation:none}}
+
+/* sobre */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+.fact{background:var(--zone);border-radius:10px;padding:18px}
+.fact b{display:block;font:700 30px "Saira Condensed",sans-serif;color:var(--sky);white-space:nowrap}
+:root[data-theme=dark] .fact b{color:#7fa6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fact b{color:#7fa6ff}}
+
+/* drone */
+.zone{background:var(--zone)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:38%;color:var(--mut);font-weight:500}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.safe{border-left:4px solid var(--acc);background:var(--card);padding:16px 18px;border-radius:0 10px 10px 0;margin-top:18px}
+
+/* missões */
+.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.m{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card)}
+.tag{display:inline-block;background:var(--acc);color:#fff;font:700 16px "Saira Condensed",sans-serif;padding:2px 10px;border-radius:5px;margin-bottom:10px}
+.m svg{width:100%;height:110px;margin:6px 0 10px}
+
+/* equipe */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:var(--zone);display:grid;place-items:center;font:700 28px "Saira Condensed",sans-serif;color:var(--sky)}
+.pp h3{font-size:19px}.pp p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.pp.blank h3{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+
+
+/* pesquisa */
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:20px}
+.proj .kind{display:inline-block;font-weight:600;font-size:14px;color:var(--acc);margin-bottom:6px}
+.proj h3{font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.fr div{background:var(--zone);border-radius:10px;padding:16px}
+.fr svg{width:40px;height:40px;display:block;margin-bottom:8px;color:var(--acc)}
+.fr b{display:block;font:700 19px "Saira Condensed",sans-serif;margin-bottom:4px}
+.fr p{margin:0;font-size:15px;color:var(--mut)}
+.out{margin:0;padding-left:20px}.out li{margin:4px 0}
+
+
+/* café */
+.cafe .two{align-items:center}
+.ndvi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ndvi .fig{aspect-ratio:16/10}
+.scale{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);margin-top:10px}
+.scale i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#c0392b,#e6b422,#9ccc3a,#1e8a3c)}
+.eq{font:600 18px "Saira Condensed",sans-serif;background:var(--zone);border-radius:8px;padding:10px 14px;display:inline-block;margin:6px 0 14px;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px;counter-reset:f}
+.flow div{border-top:4px solid var(--acc);background:var(--zone);border-radius:0 0 10px 10px;padding:14px}
+.flow b{display:block;font:700 19px "Saira Condensed",sans-serif;margin-bottom:4px}
+.flow p{margin:0;font-size:15px;color:var(--mut)}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.uses div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card)}
+.uses b{display:block;margin-bottom:2px}
+.uses p{margin:0;font-size:15px;color:var(--mut)}
+
+
+.heroimg{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.heroimg img,.gal img,.tphoto img{display:block;width:100%;height:100%;object-fit:cover}
+.heroimg img{aspect-ratio:3/2}
+/* galeria */
+.galw{position:relative}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78vw,440px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal button{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;cursor:zoom-in;background:#000}
+.gal figcaption{padding:10px 14px;font-size:15px;color:var(--mut)}
+.gnav{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+.gnav button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 20px Saira,sans-serif;cursor:pointer}
+.lb{position:fixed;inset:0;background:rgba(5,10,20,.92);display:none;place-items:center;z-index:20;padding:16px}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:82vh;border-radius:8px}
+.lb p{color:#e8eefc;text-align:center;margin:10px auto 0}
+.lb .x{position:absolute;top:12px;right:12px;min-width:44px;min-height:44px;border:0;border-radius:8px;background:#fff;color:#0d1526;font:700 22px Saira,sans-serif;cursor:pointer}
+/* equipe com foto */
+.tw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.tphoto{margin:0;border-radius:12px;overflow:hidden}
+.tphoto img{aspect-ratio:9/13}
+.tphoto figcaption{font-size:13px;color:var(--mut);padding-top:8px}
+.tw .team{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+@media(max-width:860px){.tw{grid-template-columns:minmax(0,1fr)}.tphoto img{aspect-ratio:4/5}}
+
+/* apoio e contato */
+.sup{display:flex;flex-wrap:wrap;gap:12px}
+.sup span{border:1px solid var(--line);border-radius:8px;padding:12px 18px;font-weight:600;background:var(--card)}
+footer{background:#0a1630;color:#d9e2f7;padding:32px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.links{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){table{font-size:14px}th{width:44%}}
+</style>
+</head>
+<body>
+
+<header>
+ <nav class="nav" aria-label="Principal">
+  <a class="brand" href="#top">
+   <!-- Substituir pelo logo oficial da equipe -->
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6l9 8h10l9-8-3 16-11 12L9 22z" fill="#fff"/><path d="M14 20l4 3m8-3l-4 3" stroke="#174bb5" stroke-width="2.4" stroke-linecap="round"/></svg>
+   FENRION
+  </a>
+  <div class="links">
+   <a href="#sobre"><span data-pt>Sobre</span><span data-en>About</span></a>
+   <a href="#drone">Drone</a>
+   <a href="#missoes"><span data-pt>Missões</span><span data-en>Missions</span></a>
+   <a href="#pesquisa"><span data-pt>Pesquisa</span><span data-en>Research</span></a>
+   <a href="#cafe"><span data-pt>Café</span><span data-en>Coffee</span></a>
+   <a href="#galeria"><span data-pt>Galeria</span><span data-en>Gallery</span></a>
+   <a href="#equipe"><span data-pt>Equipe</span><span data-en>Team</span></a>
+   <a href="#contato"><span data-pt>Contato</span><span data-en>Contact</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+   <button type="button" id="b-pt" data-l="pt-BR">PT</button>
+   <button type="button" id="b-en" data-l="en">EN</button>
+  </div>
+ </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>FENRION
+    <small data-pt>Equipe de drones autônomos</small><small data-en>Autonomous drone team</small>
+   </h1>
+   <p data-pt>Estudantes da UFCI-MG, campus Nepomuceno (antigo CEFET-MG), projetando, configurando e voando drones autônomos para competições de robótica aérea.</p>
+   <p data-en>Students from UFCI-MG, Nepomuceno campus (formerly CEFET-MG), designing, setting up and flying autonomous drones for aerial robotics competitions.</p>
+   <div class="cta">
+    <a class="btn p" href="#missoes"><span data-pt>Ver as missões</span><span data-en>See the missions</span></a>
+    <a class="btn s" href="https://github.com/Fenrion-CEFET">GitHub</a>
+   </div>
+   <div class="count" id="count"></div>
+  </div>
+  <figure class="heroimg">
+   <img src="fotos/drone-mesa.jpg" width="1600" height="1060" alt="Drone quadricóptero da FENRION com protetores de hélice impressos em 3D, ao lado do rádio controle FlySky">
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="sobre">
+ <div class="wrap">
+  <h2><span data-pt>Quem somos</span><span data-en>Who we are</span></h2>
+  <p class="lead" data-pt>A FENRION é a equipe de drones da Universidade Federal de Ciência e Inovação de Minas Gerais (UFCI-MG), campus Nepomuceno, formada por estudantes de Engenharia Elétrica e ligada ao Grupo de Pesquisa em Processamento de Energia e Eficiência Energética (GPPEEE). Desenvolvemos drones capazes de cumprir missões de forma autônoma: identificar alvos visuais, interagir com objetos e coletar dados em campo. O projeto é a ação de extensão PJ009-2026, apoiada pela Diretoria de Extensão (DEDC).</p>
+  <p class="lead" data-en>FENRION is the drone team of the Federal University of Science and Innovation of Minas Gerais (UFCI-MG), Nepomuceno campus, made up of Electrical Engineering students and linked to the Energy Processing and Energy Efficiency Research Group (GPPEEE). We build drones that complete missions autonomously: recognising visual targets, interacting with objects and collecting data in the field. The team runs as extension project PJ009-2026, supported by the Extension Office (DEDC).</p>
+  <div class="facts">
+   <div class="fact"><b>5</b><span data-pt>estudantes de Engenharia Elétrica</span><span data-en>Electrical Engineering students</span></div>
+   <div class="fact"><b>2</b><span data-pt>drones idênticos</span><span data-en>identical drones</span></div>
+   <div class="fact"><b>3</b><span data-pt>missões autônomas</span><span data-en>autonomous missions</span></div>
+   <div class="fact"><b>1460 g</b><span data-pt>peso de decolagem</span><span data-en>take-off weight</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band zone" id="drone">
+ <div class="wrap two">
+  <div>
+   <h2><span data-pt>O drone</span><span data-en>The drone</span></h2>
+   <p class="lead" data-pt>Quadricóptero em X montado pela equipe sobre um frame S500 de fibra de carbono, com controladora Pixhawk, telemetria MAVLink e câmera Wi-Fi para visão computacional embarcada.</p>
+   <p class="lead" data-en>An X-quadcopter built by the team on an S500 carbon fibre frame, with a Pixhawk flight controller, MAVLink telemetry and a Wi-Fi camera for onboard computer vision.</p>
+   <div class="safe">
+    <b data-pt>Segurança em primeiro lugar.</b><b data-en>Safety first.</b>
+    <span data-pt>Em qualquer falha (bateria baixa, perda do rádio ou do computador de bordo) o drone pousa automaticamente.</span>
+    <span data-en>On any failure (low battery, loss of radio link or of the onboard computer) the drone lands automatically.</span>
+   </div>
+  </div>
+  <table>
+   <tbody id="spec"></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band" id="missoes">
+ <div class="wrap">
+  <h2><span data-pt>Missões da competição</span><span data-en>Competition missions</span></h2>
+  <p class="lead" data-pt>Arena externa de 14 × 8 m, cercada por alambrado de 8 m, com voo até 7 m de altura.</p>
+  <p class="lead" data-en>Outdoor 14 × 8 m arena enclosed by an 8 m fence, with flights up to 7 m high.</p>
+  <div class="ms">
+   <article class="m">
+    <span class="tag">M1</span>
+    <svg viewBox="0 0 240 110" aria-hidden="true"><rect x="90" y="10" width="60" height="60" fill="none" stroke="currentColor" stroke-width="4"/><rect x="102" y="22" width="14" height="14" fill="currentColor"/><rect x="124" y="40" width="14" height="14" fill="currentColor"/><path d="M60 100h120" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/><path d="M120 76v18" stroke="#ff5a1f" stroke-width="3" stroke-dasharray="4 4"/></svg>
+    <h3><span data-pt>Pouso de precisão</span><span data-en>Precision landing</span></h3>
+    <p data-pt>Reconhecer marcadores ArUco e formas geométricas e pousar na base correta.</p>
+    <p data-en>Recognise ArUco markers and geometric shapes and land on the correct pad.</p>
+   </article>
+   <article class="m">
+    <span class="tag">M2</span>
+    <svg viewBox="0 0 240 110" aria-hidden="true"><path d="M60 10v90M100 10v90M140 10v90" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M180 10v90" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/><path d="M180 30c-14 0-14 18 0 18" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+    <h3>Hang the Right Wire</h3>
+    <p data-pt>Localizar a mangueira certa e soltar o gancho exatamente sobre ela.</p>
+    <p data-en>Find the right hose and release the hook exactly onto it.</p>
+   </article>
+   <article class="m">
+    <span class="tag">M3</span>
+    <svg viewBox="0 0 240 110" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><circle cx="60" cy="55" r="30"/><circle cx="120" cy="55" r="30"/><circle cx="180" cy="55" r="30"/><path d="M60 55l16-14M120 55l-18-10M180 55l20-6" stroke="#ff5a1f"/></svg>
+    <h3>Faulty or Not?</h3>
+    <p data-pt>Ler os manômetros nos pontos L1, L2 e L3 e indicar se há falha.</p>
+    <p data-en>Read the pressure gauges at points L1, L2 and L3 and report any fault.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band zone" id="pesquisa">
+ <div class="wrap">
+  <h2><span data-pt>Pesquisa</span><span data-en>Research</span></h2>
+  <p class="lead" data-pt>Além das competições, a equipe desenvolve projetos de pesquisa que transformam o drone em objeto de estudo e deixam métodos e dados para as próximas gerações da FENRION.</p>
+  <p class="lead" data-en>Beyond competitions, the team runs research projects that turn the drone into a subject of study and leave methods and data for future FENRION members.</p>
+
+  <article class="proj">
+   <span class="kind" data-pt>Iniciação científica e tecnológica</span><span class="kind" data-en>Undergraduate research project</span>
+   <h3><span data-pt>Caracterização e Otimização de Drones: Instrumentação Propulsiva e Sintonia do Controlador de Voo</span><span data-en>Drone Characterisation and Optimisation: Propulsion Instrumentation and Flight Controller Tuning</span></h3>
+   <p data-pt>Uma metodologia experimental e replicável para medir e melhorar o desempenho dinâmico do drone da equipe, deixando de lado as configurações de fábrica e baseando cada decisão de projeto em dados medidos.</p>
+   <p data-en>An experimental, repeatable method to measure and improve the dynamic performance of the team's drone, moving away from factory settings and basing every design decision on measured data.</p>
+   <div class="fr">
+    <div>
+     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 34h32M10 34V20h20v14M20 20V9"/><path d="M8 9h24" stroke-linecap="round"/><circle cx="20" cy="9" r="2.5" fill="currentColor"/></svg>
+     <b data-pt>Bancada de propulsão</b><b data-en>Propulsion test bench</b>
+     <p data-pt>Estrutura em corte a laser e impressão 3D, com célula de carga (HX711), sensor de corrente e tensão INA226 e aquisição por ESP32.</p>
+     <p data-en>Laser-cut and 3D-printed frame with a load cell (HX711), an INA226 current and voltage sensor and ESP32 data acquisition.</p>
+    </div>
+    <div>
+     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5v30h30"/><path d="M8 31C16 30 22 22 34 9" stroke-linecap="round"/></svg>
+     <b data-pt>Curvas do conjunto motor e hélice</b><b data-en>Motor and propeller curves</b>
+     <p data-pt>Empuxo, corrente, potência e eficiência de cada combinação, para escolher o conjunto propulsivo e estimar a autonomia em voo pairado.</p>
+     <p data-en>Thrust, current, power and efficiency for each combination, to choose the propulsion set and estimate hover endurance.</p>
+    </div>
+    <div>
+     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 30h8l4-18 6 22 4-10h10" stroke-linejoin="round"/></svg>
+     <b data-pt>Sintonia do PID</b><b data-en>PID tuning</b>
+     <p data-pt>Ajuste do controlador PID em cascata na Pixhawk, com filtros de rotação por telemetria bidirecional e análise dos registros de voo (FFT do giroscópio e resposta ao degrau).</p>
+     <p data-en>Tuning the Pixhawk's cascaded PID controller, with RPM filtering from bidirectional telemetry and flight-log analysis (gyro FFT and step response).</p>
+    </div>
+   </div>
+   <b data-pt>Produtos esperados</b><b data-en>Expected outputs</b>
+   <ul class="out" data-pt>
+    <li>Bancada de testes funcional, calibrada e documentada</li>
+    <li>Base de dados de desempenho de motores e hélices</li>
+    <li>Parâmetros do controlador de voo validados em voo</li>
+    <li>Resumo do desempenho da aeronave: relação empuxo/peso, autonomia, velocidade máxima e taxas de rotação</li>
+    <li>Relatório técnico no padrão ABNT para uso contínuo da equipe</li>
+   </ul>
+   <ul class="out" data-en>
+    <li>A working, calibrated and documented test bench</li>
+    <li>A performance database of motors and propellers</li>
+    <li>Flight-validated flight controller parameters</li>
+    <li>An aircraft performance summary: thrust-to-weight ratio, endurance, top speed and rotation rates</li>
+    <li>A technical report (ABNT standard) for the team's ongoing use</li>
+   </ul>
+  </article>
+
+  <article class="proj">
+   <span class="kind" data-pt>Iniciação científica e tecnológica</span><span class="kind" data-en>Undergraduate research project</span>
+   <h3><span data-pt>Recarga sem fio de drones por transferência indutiva de energia (WPT)</span><span data-en>Wireless drone charging by inductive power transfer (WPT)</span></h3>
+   <p data-pt>Uma base em que o drone recarrega só de pousar, sem conectores nem ajuda humana, essencial para missões autônomas e repetitivas como a vistoria de lavouras. A bobina receptora fica escondida dentro do próprio tubo do trem de pouso, sem acrescentar peças à aeronave.</p>
+   <p data-en>A pad where the drone recharges simply by landing, with no connectors and no human help, which is key for repeated autonomous missions such as crop surveys. The receiver coil is hidden inside the landing-gear tube itself, adding no extra parts to the aircraft.</p>
+   <div class="fr">
+    <div>
+     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="4" y="14" width="32" height="12" rx="6"/><path d="M12 14v12M17 14v12M22 14v12M27 14v12"/></svg>
+     <b data-pt>Receptor no trem de pouso</b><b data-en>Receiver in the landing gear</b>
+     <p data-pt>Barra de ferrite enrolada com fio litz, alojada em um trecho de tubo de fibra de vidro com as medidas do trem de pouso da FENRION.</p>
+     <p data-en>A litz-wound ferrite rod housed in a glass-fibre tube section matching the FENRION landing gear.</p>
+    </div>
+    <div>
+     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="10" width="16" height="20" rx="5"/><rect x="21" y="10" width="16" height="20" rx="5"/><rect x="8" y="15" width="6" height="10" rx="2"/><rect x="26" y="15" width="6" height="10" rx="2"/></svg>
+     <b data-pt>Transmissor DD a 85 kHz</b><b data-en>DD transmitter at 85 kHz</b>
+     <p data-pt>Bobina plana dupla (double-D) na base, com compensação capacitiva série-série, em baixa tensão (até 24 V) e baixa potência (até 30 W).</p>
+     <p data-en>A flat double-D coil in the pad with series-series capacitive compensation, at low voltage (up to 24 V) and low power (up to 30 W).</p>
+    </div>
+    <div>
+     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12l16 20 16-20" stroke-linejoin="round"/><circle cx="20" cy="18" r="5"/></svg>
+     <b data-pt>Mapas de acoplamento e canal em V</b><b data-en>Coupling maps and V-guide</b>
+     <p data-pt>Medição do acoplamento, da potência e do rendimento conforme a altura e o desalinhamento do pouso, e um canal em V impresso em 3D que guia o tubo até a posição certa.</p>
+     <p data-en>Measuring coupling, power and efficiency against landing height and misalignment, plus a 3D-printed V-guide that steers the tube into place.</p>
+    </div>
+   </div>
+   <b data-pt>Produtos esperados</b><b data-en>Expected outputs</b>
+   <ul class="out" data-pt>
+    <li>Protótipo de bancada documentado (bobinas, compensação e procedimento de ensaio)</li>
+    <li>Mapas experimentais de acoplamento, potência e rendimento por posição do receptor</li>
+    <li>Especificações para a estação de recarga completa da FENRION</li>
+    <li>Apresentação na Semana C&amp;T e, se os resultados permitirem, artigo em evento da área</li>
+   </ul>
+   <ul class="out" data-en>
+    <li>A documented bench prototype (coils, compensation and test procedure)</li>
+    <li>Measured maps of coupling, power and efficiency by receiver position</li>
+    <li>Specifications for FENRION's full charging station</li>
+    <li>A talk at the campus Science and Technology Week and, results permitting, a conference paper</li>
+   </ul>
+  </article>
+ </div>
+</section>
+
+<section class="band cafe" id="cafe">
+ <div class="wrap">
+  <div class="two">
+   <div>
+    <span class="kind" style="font-weight:600;color:var(--acc)" data-pt>Projeto local · em desenvolvimento</span><span class="kind" style="font-weight:600;color:var(--acc)" data-en>Local project · in development</span>
+    <h2><span data-pt>Drones nas lavouras de café do Sul de Minas</span><span data-en>Drones over South Minas coffee farms</span></h2>
+    <p data-pt>Nepomuceno fica no coração da maior região produtora de café do Brasil. A FENRION quer colocar o que aprende nas competições a serviço de quem vive da lavoura: voos autônomos que fotografam o cafezal fileira por fileira e mapas de vigor das plantas pelo índice NDVI, para mostrar ao produtor onde o café está bem e onde precisa de atenção, antes que o problema apareça a olho nu.</p>
+    <p data-en>Nepomuceno sits at the heart of Brazil's largest coffee-growing region. FENRION wants to put what it learns in competitions to work for local growers: autonomous flights that photograph the coffee field row by row, and plant-vigour maps from the NDVI index that show the grower where the crop is healthy and where it needs attention, before the problem is visible to the naked eye.</p>
+    <p data-pt>O NDVI compara quanta luz a planta reflete no infravermelho próximo (NIR) e no vermelho. Folhas sadias absorvem o vermelho para a fotossíntese e refletem muito NIR; plantas estressadas fazem o contrário.</p>
+    <p data-en>NDVI compares how much light a plant reflects in the near-infrared (NIR) and in the red band. Healthy leaves absorb red light for photosynthesis and reflect strongly in NIR; stressed plants do the opposite.</p>
+    <div class="eq">NDVI = (NIR − Red) / (NIR + Red)</div>
+   </div>
+   <div class="ndvi">
+    <div class="fig" role="img" aria-label="Exemplo ilustrativo de mapa NDVI de uma lavoura de café, com uma área de estresse em vermelho">
+     <svg viewBox="0 0 560 300">
+      <rect width="560" height="300" rx="8" fill="#5b3a24" opacity=".25"/>
+      <circle cx="30" cy="30" r="12" fill="#1e8a3c"/>
+<circle cx="64" cy="30" r="12" fill="#1e8a3c"/>
+<circle cx="98" cy="30" r="12" fill="#2f9a3f"/>
+<circle cx="132" cy="30" r="12" fill="#9ccc3a"/>
+<circle cx="166" cy="30" r="12" fill="#1e8a3c"/>
+<circle cx="200" cy="30" r="12" fill="#1e8a3c"/>
+<circle cx="234" cy="30" r="12" fill="#2f9a3f"/>
+<circle cx="268" cy="30" r="12" fill="#1e8a3c"/>
+<circle cx="302" cy="30" r="12" fill="#1e8a3c"/>
+<circle cx="336" cy="30" r="12" fill="#2f9a3f"/>
+<circle cx="370" cy="30" r="12" fill="#e6b422"/>
+<circle cx="404" cy="30" r="12" fill="#e6b422"/>
+<circle cx="438" cy="30" r="12" fill="#c0392b"/>
+<circle cx="472" cy="30" r="12" fill="#e6b422"/>
+<circle cx="506" cy="30" r="12" fill="#e6b422"/>
+<circle cx="38" cy="60" r="12" fill="#1e8a3c"/>
+<circle cx="72" cy="60" r="12" fill="#2f9a3f"/>
+<circle cx="106" cy="60" r="12" fill="#1e8a3c"/>
+<circle cx="140" cy="60" r="12" fill="#1e8a3c"/>
+<circle cx="174" cy="60" r="12" fill="#1e8a3c"/>
+<circle cx="208" cy="60" r="12" fill="#2f9a3f"/>
+<circle cx="242" cy="60" r="12" fill="#2f9a3f"/>
+<circle cx="276" cy="60" r="12" fill="#1e8a3c"/>
+<circle cx="310" cy="60" r="12" fill="#1e8a3c"/>
+<circle cx="344" cy="60" r="12" fill="#e6b422"/>
+<circle cx="378" cy="60" r="12" fill="#e6b422"/>
+<circle cx="412" cy="60" r="12" fill="#c0392b"/>
+<circle cx="446" cy="60" r="12" fill="#c0392b"/>
+<circle cx="480" cy="60" r="12" fill="#e6b422"/>
+<circle cx="514" cy="60" r="12" fill="#e6b422"/>
+<circle cx="30" cy="90" r="12" fill="#1e8a3c"/>
+<circle cx="64" cy="90" r="12" fill="#2f9a3f"/>
+<circle cx="98" cy="90" r="12" fill="#2f9a3f"/>
+<circle cx="132" cy="90" r="12" fill="#1e8a3c"/>
+<circle cx="166" cy="90" r="12" fill="#2f9a3f"/>
+<circle cx="200" cy="90" r="12" fill="#1e8a3c"/>
+<circle cx="234" cy="90" r="12" fill="#1e8a3c"/>
+<circle cx="268" cy="90" r="12" fill="#9ccc3a"/>
+<circle cx="302" cy="90" r="12" fill="#9ccc3a"/>
+<circle cx="336" cy="90" r="12" fill="#2f9a3f"/>
+<circle cx="370" cy="90" r="12" fill="#e6b422"/>
+<circle cx="404" cy="90" r="12" fill="#c0392b"/>
+<circle cx="438" cy="90" r="12" fill="#c0392b"/>
+<circle cx="472" cy="90" r="12" fill="#e6b422"/>
+<circle cx="506" cy="90" r="12" fill="#e6b422"/>
+<circle cx="38" cy="120" r="12" fill="#1e8a3c"/>
+<circle cx="72" cy="120" r="12" fill="#2f9a3f"/>
+<circle cx="106" cy="120" r="12" fill="#2f9a3f"/>
+<circle cx="140" cy="120" r="12" fill="#2f9a3f"/>
+<circle cx="174" cy="120" r="12" fill="#1e8a3c"/>
+<circle cx="208" cy="120" r="12" fill="#1e8a3c"/>
+<circle cx="242" cy="120" r="12" fill="#1e8a3c"/>
+<circle cx="276" cy="120" r="12" fill="#2f9a3f"/>
+<circle cx="310" cy="120" r="12" fill="#1e8a3c"/>
+<circle cx="344" cy="120" r="12" fill="#1e8a3c"/>
+<circle cx="378" cy="120" r="12" fill="#e6b422"/>
+<circle cx="412" cy="120" r="12" fill="#e6b422"/>
+<circle cx="446" cy="120" r="12" fill="#e6b422"/>
+<circle cx="480" cy="120" r="12" fill="#e6b422"/>
+<circle cx="514" cy="120" r="12" fill="#2f9a3f"/>
+<circle cx="30" cy="150" r="12" fill="#1e8a3c"/>
+<circle cx="64" cy="150" r="12" fill="#2f9a3f"/>
+<circle cx="98" cy="150" r="12" fill="#1e8a3c"/>
+<circle cx="132" cy="150" r="12" fill="#2f9a3f"/>
+<circle cx="166" cy="150" r="12" fill="#1e8a3c"/>
+<circle cx="200" cy="150" r="12" fill="#9ccc3a"/>
+<circle cx="234" cy="150" r="12" fill="#9ccc3a"/>
+<circle cx="268" cy="150" r="12" fill="#2f9a3f"/>
+<circle cx="302" cy="150" r="12" fill="#9ccc3a"/>
+<circle cx="336" cy="150" r="12" fill="#1e8a3c"/>
+<circle cx="370" cy="150" r="12" fill="#1e8a3c"/>
+<circle cx="404" cy="150" r="12" fill="#e6b422"/>
+<circle cx="438" cy="150" r="12" fill="#e6b422"/>
+<circle cx="472" cy="150" r="12" fill="#2f9a3f"/>
+<circle cx="506" cy="150" r="12" fill="#2f9a3f"/>
+<circle cx="38" cy="180" r="12" fill="#9ccc3a"/>
+<circle cx="72" cy="180" r="12" fill="#1e8a3c"/>
+<circle cx="106" cy="180" r="12" fill="#1e8a3c"/>
+<circle cx="140" cy="180" r="12" fill="#1e8a3c"/>
+<circle cx="174" cy="180" r="12" fill="#9ccc3a"/>
+<circle cx="208" cy="180" r="12" fill="#e6b422"/>
+<circle cx="242" cy="180" r="12" fill="#e6b422"/>
+<circle cx="276" cy="180" r="12" fill="#9ccc3a"/>
+<circle cx="310" cy="180" r="12" fill="#2f9a3f"/>
+<circle cx="344" cy="180" r="12" fill="#9ccc3a"/>
+<circle cx="378" cy="180" r="12" fill="#1e8a3c"/>
+<circle cx="412" cy="180" r="12" fill="#2f9a3f"/>
+<circle cx="446" cy="180" r="12" fill="#1e8a3c"/>
+<circle cx="480" cy="180" r="12" fill="#2f9a3f"/>
+<circle cx="514" cy="180" r="12" fill="#1e8a3c"/>
+<circle cx="30" cy="210" r="12" fill="#2f9a3f"/>
+<circle cx="64" cy="210" r="12" fill="#9ccc3a"/>
+<circle cx="98" cy="210" r="12" fill="#2f9a3f"/>
+<circle cx="132" cy="210" r="12" fill="#2f9a3f"/>
+<circle cx="166" cy="210" r="12" fill="#9ccc3a"/>
+<circle cx="200" cy="210" r="12" fill="#e6b422"/>
+<circle cx="234" cy="210" r="12" fill="#e6b422"/>
+<circle cx="268" cy="210" r="12" fill="#9ccc3a"/>
+<circle cx="302" cy="210" r="12" fill="#1e8a3c"/>
+<circle cx="336" cy="210" r="12" fill="#2f9a3f"/>
+<circle cx="370" cy="210" r="12" fill="#2f9a3f"/>
+<circle cx="404" cy="210" r="12" fill="#2f9a3f"/>
+<circle cx="438" cy="210" r="12" fill="#1e8a3c"/>
+<circle cx="472" cy="210" r="12" fill="#1e8a3c"/>
+<circle cx="506" cy="210" r="12" fill="#1e8a3c"/>
+<circle cx="38" cy="240" r="12" fill="#1e8a3c"/>
+<circle cx="72" cy="240" r="12" fill="#9ccc3a"/>
+<circle cx="106" cy="240" r="12" fill="#1e8a3c"/>
+<circle cx="140" cy="240" r="12" fill="#1e8a3c"/>
+<circle cx="174" cy="240" r="12" fill="#2f9a3f"/>
+<circle cx="208" cy="240" r="12" fill="#9ccc3a"/>
+<circle cx="242" cy="240" r="12" fill="#9ccc3a"/>
+<circle cx="276" cy="240" r="12" fill="#1e8a3c"/>
+<circle cx="310" cy="240" r="12" fill="#2f9a3f"/>
+<circle cx="344" cy="240" r="12" fill="#2f9a3f"/>
+<circle cx="378" cy="240" r="12" fill="#1e8a3c"/>
+<circle cx="412" cy="240" r="12" fill="#9ccc3a"/>
+<circle cx="446" cy="240" r="12" fill="#2f9a3f"/>
+<circle cx="480" cy="240" r="12" fill="#1e8a3c"/>
+<circle cx="514" cy="240" r="12" fill="#2f9a3f"/>
+<circle cx="30" cy="270" r="12" fill="#1e8a3c"/>
+<circle cx="64" cy="270" r="12" fill="#1e8a3c"/>
+<circle cx="98" cy="270" r="12" fill="#2f9a3f"/>
+<circle cx="132" cy="270" r="12" fill="#2f9a3f"/>
+<circle cx="166" cy="270" r="12" fill="#1e8a3c"/>
+<circle cx="200" cy="270" r="12" fill="#1e8a3c"/>
+<circle cx="234" cy="270" r="12" fill="#1e8a3c"/>
+<circle cx="268" cy="270" r="12" fill="#2f9a3f"/>
+<circle cx="302" cy="270" r="12" fill="#2f9a3f"/>
+<circle cx="336" cy="270" r="12" fill="#1e8a3c"/>
+<circle cx="370" cy="270" r="12" fill="#9ccc3a"/>
+<circle cx="404" cy="270" r="12" fill="#1e8a3c"/>
+<circle cx="438" cy="270" r="12" fill="#2f9a3f"/>
+<circle cx="472" cy="270" r="12" fill="#2f9a3f"/>
+<circle cx="506" cy="270" r="12" fill="#1e8a3c"/>
+      <path d="M380 20h120v100H380z" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-dasharray="7 6"/>
+     </svg>
+    </div>
+    <div class="scale"><span data-pt>estresse</span><span data-en>stress</span><i></i><span data-pt>vigor</span><span data-en>vigour</span></div>
+    <p class="note" data-pt>Ilustração do tipo de mapa que o projeto vai produzir.</p>
+    <p class="note" data-en>Illustration of the kind of map the project will produce.</p>
+   </div>
+  </div>
+
+  <div class="flow">
+   <div><b data-pt>Planejar</b><b data-en>Plan</b><p data-pt>Missão de varredura em grade sobre o talhão, com altura e sobreposição de fotos definidas.</p><p data-en>A grid survey mission over the plot, with set altitude and photo overlap.</p></div>
+   <div><b data-pt>Voar</b><b data-en>Fly</b><p data-pt>Voo autônomo pela Pixhawk, com as mesmas regras de segurança da competição.</p><p data-en>Autonomous flight on the Pixhawk, under the same safety rules as in competition.</p></div>
+   <div><b data-pt>Capturar</b><b data-en>Capture</b><p data-pt>Câmera de baixo custo (ESP32-S3 com sensor OV5640 sem filtro IR e filtro óptico NDVI) registra visível e NIR.</p><p data-en>A low-cost camera (ESP32-S3 with an OV5640 sensor, IR filter removed, plus an NDVI optical filter) records visible and NIR light.</p></div>
+   <div><b data-pt>Georreferenciar</b><b data-en>Georeference</b><p data-pt>Cada foto recebe a posição GPS cruzando o horário do disparo com o registro de voo.</p><p data-en>Each photo gets its GPS position by matching its timestamp with the flight log.</p></div>
+   <div><b data-pt>Mapear</b><b data-en>Map</b><p data-pt>Montagem do mosaico da lavoura e cálculo do NDVI em falsa cor.</p><p data-en>Stitching the field mosaic and computing NDVI in false colour.</p></div>
+  </div>
+
+  <h3 style="margin-top:30px"><span data-pt>O que o mapa pode mostrar ao produtor</span><span data-en>What the map can show the grower</span></h3>
+  <div class="uses">
+   <div><b data-pt>Estresse hídrico</b><b data-en>Water stress</b><p data-pt>Áreas que sofrem primeiro na seca, para orientar a irrigação.</p><p data-en>Areas that suffer first in dry spells, to guide irrigation.</p></div>
+   <div><b data-pt>Pragas e doenças</b><b data-en>Pests and diseases</b><p data-pt>Manchas de baixo vigor que pedem vistoria em campo, como focos de bicho-mineiro ou ferrugem.</p><p data-en>Low-vigour patches that call for a field check, such as leaf-miner or coffee rust outbreaks.</p></div>
+   <div><b data-pt>Falhas no plantio</b><b data-en>Planting gaps</b><p data-pt>Covas vazias e plantas fracas ao longo das fileiras.</p><p data-en>Missing or weak plants along the rows.</p></div>
+   <div><b data-pt>Acompanhamento da safra</b><b data-en>Season tracking</b><p data-pt>Voos repetidos ao longo do ano para comparar o mesmo talhão em diferentes fases.</p><p data-en>Repeated flights through the year to compare the same plot at different stages.</p></div>
+  </div>
+  <p style="margin-top:22px" data-pt><b>Produtores da região interessados em receber um voo de teste podem falar com a equipe pelo contato abaixo.</b></p>
+  <p style="margin-top:22px" data-en><b>Local growers interested in a test flight can reach the team through the contact below.</b></p>
+ </div>
+</section>
+
+<section class="band zone" id="galeria">
+ <div class="wrap">
+  <h2><span data-pt>Galeria</span><span data-en>Gallery</span></h2>
+  <div class="gnav"><button type="button" id="gprev" aria-label="Anterior / Previous">‹</button><button type="button" id="gnext" aria-label="Próxima / Next">›</button></div>
+  <div class="galw"><div class="gal" id="gal"></div></div>
+ </div>
+</section>
+
+<section class="band" id="equipe">
+ <div class="wrap">
+  <h2><span data-pt>Equipe</span><span data-en>Team</span></h2>
+  <div class="tw">
+   <figure class="tphoto">
+    <img src="fotos/equipe-bandeira.jpg" width="901" height="1600" alt="Integrantes da FENRION segurando a bandeira da equipe" loading="lazy">
+    <figcaption><span data-pt>Integrantes com a bandeira da FENRION no evento de treinamento do SENAR</span><span data-en>Team members with the FENRION banner at the SENAR training event</span></figcaption>
+   </figure>
+   <div class="team" id="team"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band zone" id="contato">
+ <div class="wrap two">
+  <div>
+   <h2><span data-pt>Apoio</span><span data-en>Support</span></h2>
+   <div class="sup"><span>UFCI-MG Nepomuceno</span><span>DEDC</span><span>GPPEEE</span></div>
+  </div>
+  <div>
+   <h2><span data-pt>Contato</span><span data-en>Contact</span></h2>
+   <p data-pt>Quer apoiar a equipe, visitar o laboratório ou fazer parte da FENRION? Fale com a gente.</p>
+   <p data-en>Want to support the team, visit the lab or join FENRION? Get in touch.</p>
+   <p><b>E-mail:</b> <a id="mail" href="mailto:alencar.souza@cefetmg.br">alencar.souza@cefetmg.br</a><br>
+   <b>GitHub:</b> <a href="https://github.com/Fenrion-CEFET">github.com/Fenrion-CEFET</a></p>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada / Enlarged photo"><button class="x" type="button" id="lbx" aria-label="Fechar / Close">×</button><div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 FENRION · UFCI-MG, campus Nepomuceno, MG</span>
+  <span data-pt>Página disponível em português e inglês.</span><span data-en>This page is available in Portuguese and English.</span>
+ </div>
+</footer>
+
+<script>
+{
+const spec=[
+ ["Frame","S500, fibra de carbono, 500 mm","S500, carbon fibre, 500 mm"],
+ ["Controladora","Flight controller","Pixhawk 2.4.8 + MAVLink"],
+ ["Motores","Motors","A2212/15T, 930 KV"],
+ ["Hélices","Propellers","11 × 4.7"],
+ ["ESC","ESC","Skywalker 40 A V2"],
+ ["Bateria","Battery","LiPo 3S, 5000 mAh, 60C"],
+ ["Rádio","Radio","FlySky FS-i6 + FS-iA10B"],
+ ["Câmera","Camera","ESP32-CAM Wi-Fi"],
+ ["Posicionamento","Positioning","GPS"],
+ ["Peso","Weight","1460 g"]
+];
+document.getElementById('spec').innerHTML=spec.map(r=>{
+ if(r[0]==="Frame")return `<tr><th>Frame</th><td><span data-pt>${r[1]}</span><span data-en>${r[2]}</span></td></tr>`;
+ return `<tr><th><span data-pt>${r[0]}</span><span data-en>${r[1]}</span></th><td>${r[2]}</td></tr>`;
+}).join('');
+
+const team=[
+ {n:"Alencar Franco de Souza",pt:"Professor coordenador",en:"Faculty advisor",i:"AS"},
+ {n:"Rafael Alvarenga Oliveira",pt:"Capitão · Engenharia Elétrica",en:"Captain · Electrical Engineering",i:"RO"},
+ {n:"Gabriel de Azevedo Costa",pt:"Engenharia Elétrica",en:"Electrical Engineering",i:"GC"},
+ {n:"Kelliton Victor Carneiro dos Santos",pt:"Engenharia Elétrica",en:"Electrical Engineering",i:"KS"},
+ {n:"Marcelo Adryan de Souza Oliveira",pt:"Engenharia Elétrica",en:"Electrical Engineering",i:"MO"},
+ {n:"Nikolas Fernandes dos Santos",pt:"Engenharia Elétrica",en:"Electrical Engineering",i:"NS"}
+];
+document.getElementById('team').innerHTML=team.map((p,k)=>`<div class="pp${p.n?'':' blank'}"><div class="av">${p.i}</div><h3>${p.n||`<span data-pt>Integrante ${k+1}</span><span data-en>Member ${k+1}</span>`}</h3><p><span data-pt>${p.pt}</span><span data-en>${p.en}</span></p></div>`).join('');
+
+const comp=new Date(2026,11,15);
+function count(){
+ const t=new Date();t.setHours(0,0,0,0);
+ const d=Math.round((comp-t)/864e5);const el=document.getElementById('count');
+ if(d>0)el.innerHTML=`<b>${d}</b><span data-pt>dias para a competição (15/12/2026)</span><span data-en>days to the competition (Dec 15, 2026)</span>`;
+ else if(d===0)el.innerHTML=`<b>Hoje!</b><span data-pt>Dia de competição</span><span data-en>Competition day</span>`;
+ else el.innerHTML=`<span data-pt>Resultados da competição em breve.</span><span data-en>Competition results coming soon.</span>`;
+}
+count();
+
+const root=document.documentElement;
+function setLang(l){
+ root.lang=l;
+ document.getElementById('b-pt').setAttribute('aria-pressed',l==='pt-BR');
+ document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+ document.title=l==='en'?'FENRION Team':'Equipe FENRION';
+ try{localStorage.setItem('fenrion-lang',l)}catch(e){}
+}
+let saved=null;try{saved=localStorage.getItem('fenrion-lang')}catch(e){}
+const nav=(navigator.language||'pt').toLowerCase();
+setLang(saved||(nav.startsWith('pt')?'pt-BR':'en'));
+
+const fotos=[
+ ["drone-frente.jpg","Vista frontal do drone, com GPS, controladora e bateria no centro do frame","Front view of the drone, with GPS, flight controller and battery at the centre of the frame"],
+ ["drone-cima.jpg","Vista de cima: controladora Pixhawk, módulo GPS M10 e receptor do rádio","Top view: Pixhawk flight controller, M10 GPS module and radio receiver"],
+ ["motor.jpg","Motor A2212 930 KV com protetor de hélice impresso em 3D no laboratório","A2212 930 KV motor with a propeller guard 3D-printed in our lab"],
+ ["pixhawk.jpg","Ligações da controladora de voo Pixhawk","Pixhawk flight controller wiring"],
+ ["simulador.jpg","Evento de treinamento do SENAR: pilotagem com simulador de voo","SENAR training event: piloting practice on a flight simulator"],
+ ["voo-ceu.jpg","Voo de treinamento","Training flight"],
+ ["voo-demonstracao.jpg","Turma acompanhando um voo de demonstração","Students watching a demonstration flight"]
+];
+const gal=document.getElementById('gal');
+gal.innerHTML=fotos.map((f,i)=>`<figure><button type="button" data-i="${i}"><img src="fotos/${f[0]}" alt="${f[1]}" loading="lazy"></button><figcaption><span data-pt>${f[1]}</span><span data-en>${f[2]}</span></figcaption></figure>`).join('');
+const step=()=>gal.querySelector('figure').getBoundingClientRect().width+14;
+document.getElementById('gprev').addEventListener('click',()=>gal.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('gnext').addEventListener('click',()=>gal.scrollBy({left:step(),behavior:'smooth'}));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gal.scrollBy({left:step()});if(e.key==='ArrowLeft')gal.scrollBy({left:-step()})});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+gal.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const f=fotos[+b.dataset.i];const en=root.lang==='en';lbi.src='fotos/'+f[0];lbi.alt=en?f[2]:f[1];lbc.textContent=en?f[2]:f[1];lb.classList.add('on');document.getElementById('lbx').focus()});
+const closeLb=()=>lb.classList.remove('on');
+document.getElementById('lbx').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+}
+</script>
+</body>
+</html>
